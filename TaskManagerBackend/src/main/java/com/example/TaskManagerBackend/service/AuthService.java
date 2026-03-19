@@ -1,6 +1,7 @@
 package com.example.TaskManagerBackend.service;
 
 import com.example.TaskManagerBackend.Security.JwtUtil;
+import com.example.TaskManagerBackend.dto.AuthResponse;
 import com.example.TaskManagerBackend.dto.LoginRequest;
 import com.example.TaskManagerBackend.dto.RegisterRequest;
 import com.example.TaskManagerBackend.model.User;
@@ -46,7 +47,7 @@ public class AuthService {
         return "User Registered";
 }
 
-    public String login(LoginRequest request){
+    public AuthResponse login(LoginRequest request){
 
         System.out.println("Reached11");
 
@@ -60,8 +61,11 @@ public class AuthService {
         }
         System.out.println("Reached13");
 
-        return jwtUtil.generateToken(user.getUsername());
+        String token =  jwtUtil.generateToken(user.getUsername());
 
+        AuthResponse authResponse = new AuthResponse();
+        authResponse.setToken(token);
+        return authResponse;
     }
 
 

@@ -2,6 +2,7 @@ package com.example.TaskManagerBackend.controller;
 
 
 import com.example.TaskManagerBackend.Security.JwtUtil;
+import com.example.TaskManagerBackend.dto.AuthResponse;
 import com.example.TaskManagerBackend.dto.LoginRequest;
 import com.example.TaskManagerBackend.dto.RegisterRequest;
 import com.example.TaskManagerBackend.model.User;
@@ -48,19 +49,19 @@ public class AuthController {
 
 
     @PostMapping("/login")
-    public ResponseEntity<String> login(@RequestBody LoginRequest request){
+    public ResponseEntity<?> login(@RequestBody LoginRequest request){
 
         try{
             System.out.println("Reached1");
 
-            String token = authService.login(request);
+            AuthResponse authResponse = authService.login(request);
             System.out.println("Reached2");
 
-            return ResponseEntity.ok(Collections.singletonMap("token",token).toString());
+            return ResponseEntity.ok(authResponse);
         }catch (RuntimeException e){
             return ResponseEntity
                     .status(HttpStatus.UNAUTHORIZED)
-                    .body(Collections.singletonMap("Error", e.getMessage()).toString());
+                    .body(Collections.singletonMap("Error", e.getMessage()));
         }
     }
 }

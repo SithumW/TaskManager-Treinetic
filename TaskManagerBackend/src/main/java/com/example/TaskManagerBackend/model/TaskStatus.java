@@ -1,5 +1,5 @@
 package com.example.TaskManagerBackend.model;
 
 public enum TaskStatus {
-    PENDING, COMPLETED
+    PENDING,IN_PROGRESS,DONE
 }

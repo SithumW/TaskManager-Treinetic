@@ -4,6 +4,7 @@ package com.example.TaskManagerBackend.service;
 import com.example.TaskManagerBackend.dto.TaskRequest;
 import com.example.TaskManagerBackend.dto.TaskResponse;
 import com.example.TaskManagerBackend.model.Task;
+import com.example.TaskManagerBackend.model.TaskStatus;
 import com.example.TaskManagerBackend.model.User;
 import com.example.TaskManagerBackend.repository.TaskRepository;
 import com.example.TaskManagerBackend.repository.UserRepository;
@@ -41,6 +42,7 @@ public boolean addTask(TaskRequest request, String username){
         Task task = new Task();
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
+        task.setStatus(TaskStatus.valueOf(request.getStatus()));
         task.setUser(user.get());
         taskRepository.save(task);
 
@@ -96,7 +98,12 @@ public Optional<TaskResponse> updateTask(Long id, TaskRequest taskRequest, Strin
     }
 
     return taskRepository.findByUserIdAndId(user.get().getId(),id).map( existingTask ->{ updateTaskFromRequest(taskRequest,existingTask);
+       System.out.println("Error1");
+
         Task savedTask = taskRepository.save(existingTask);
+
+        System.out.println("Error2");
+
         return mapToTaskResponse(savedTask);
     });
 
@@ -140,6 +147,7 @@ public boolean deleteTask(Long id, String username){
 
         existingTask.setTitle(newTask.getTitle());
         existingTask.setDescription(newTask.getDescription());
+        existingTask.setStatus(TaskStatus.valueOf(newTask.getStatus()));
         return existingTask;
 
     }
