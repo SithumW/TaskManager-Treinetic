@@ -4,9 +4,12 @@ package com.example.TaskManagerBackend.service;
 import com.example.TaskManagerBackend.dto.TaskRequest;
 import com.example.TaskManagerBackend.dto.TaskResponse;
 import com.example.TaskManagerBackend.model.Task;
+import com.example.TaskManagerBackend.model.User;
 import com.example.TaskManagerBackend.repository.TaskRepository;
+import com.example.TaskManagerBackend.repository.UserRepository;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.parameters.P;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,17 +22,26 @@ public class TaskService {
 
 
 private final TaskRepository taskRepository;
-
-
+private final UserRepository userRepository;
 
 //Create
-public boolean addTask(TaskRequest request){
+public boolean addTask(TaskRequest request, String username){
+
+
+    Optional<User> user = findUser(username);
+
+   if (user.isEmpty()){
+       throw new RuntimeException("User Not found");
+   }
+
+
 
     try{
 
         Task task = new Task();
         task.setTitle(request.getTitle());
         task.setDescription(request.getDescription());
+        task.setUser(user.get());
         taskRepository.save(task);
 
         return true;
@@ -41,26 +53,49 @@ public boolean addTask(TaskRequest request){
 
 }
 
-//Retrieve all
-public List<TaskResponse> fetchTasks(){
+//Retrieve tasks of relevent user
+public List<TaskResponse> fetchTasks(String username){
 
-    return taskRepository.findAll().stream()
+    Optional<User> user = findUser(username);
+
+    if (user.isEmpty()){
+        throw new RuntimeException("User Not found");
+    }
+
+
+    return taskRepository.findByUserId(user.get().getId()).stream()
             .map(this::mapToTaskResponse).toList();
 
 
 }
 
 //RetrieveById
-public Optional<TaskResponse> fetchTaskById(Long id){
+public Optional<TaskResponse> fetchTaskById(Long id, String username){
 
-        return taskRepository.findById(id).map(this::mapToTaskResponse);
+
+        Optional<User> user = findUser(username);
+
+        if (user.isEmpty()) {
+            throw new RuntimeException("User not found");
+        }
+
+        return taskRepository.findByUserIdAndId(user.get().getId(),id)
+                .map(this::mapToTaskResponse);
+
+
 
     }
 
 //Update
-public Optional<TaskResponse> updateTask(Long id, TaskRequest taskRequest){
+public Optional<TaskResponse> updateTask(Long id, TaskRequest taskRequest, String username){
 
-    return taskRepository.findById(id).map( existingTask ->{ updateTaskFromRequest(taskRequest,existingTask);
+    Optional<User> user = findUser(username);
+
+    if (user.isEmpty()){
+        throw new RuntimeException("User not found");
+    }
+
+    return taskRepository.findByUserIdAndId(user.get().getId(),id).map( existingTask ->{ updateTaskFromRequest(taskRequest,existingTask);
         Task savedTask = taskRepository.save(existingTask);
         return mapToTaskResponse(savedTask);
     });
@@ -68,9 +103,17 @@ public Optional<TaskResponse> updateTask(Long id, TaskRequest taskRequest){
 }
 
 //Delete
-public boolean deleteTask(Long id){
+public boolean deleteTask(Long id, String username){
 
-    if (taskRepository.findById(id).isPresent()){
+
+    Optional<User> user = userRepository.findByUsername(username);
+
+    if(user.isEmpty()){
+        return false;
+    }
+
+
+    if (taskRepository.findByUserIdAndId(user.get().getId(),id).isPresent()){
         taskRepository.deleteById(id);
         return true;
     }
@@ -101,6 +144,9 @@ public boolean deleteTask(Long id){
 
     }
 
+    public Optional<User> findUser(String username){
+    return userRepository.findByUsername(username);
+    }
 
 }
 

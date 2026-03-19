@@ -20,6 +20,11 @@ public class Task {
     private String title;
     private String Description;
 
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="user_id", nullable = false)
+    private User user;
+
+
     @Enumerated(EnumType.STRING)
     private TaskStatus status = TaskStatus.PENDING;
 
