@@ -1,6 +1,6 @@
 # Task Manager Application
 
-A full-stack Task Management application built with **Spring Boot** (Backend) and **Angular** (Frontend), featuring user authentication with JWT and containerized deployment using Docker. The project is developed by SithumW, for the assignment provided by the Treinet. 
+A full-stack Task Management application built with **Spring Boot** (Backend) and **Angular** (Frontend), featuring user authentication with JWT and containerized deployment using Docker. Developed by **SithumW** as part of the internship recruitment assignment for **Treinetic.**
 
 ## Features
 
@@ -48,7 +48,7 @@ Ensure Docker and Docker Compose are installed and running.
 
 ```bash
 # Navigate to the project root
-cd d:\Projects\TaskManager
+cd TaskManager
 
 # Start all services (MySQL, Backend, Frontend, PHPMyAdmin)
 docker compose up --build
@@ -64,7 +64,7 @@ docker compose up --build -d
 | Frontend (Angular) | http://localhost:4200 | Any registered account |
 | Backend API | http://localhost:8081 | N/A |
 | Database Admin (PHPMyAdmin) | http://localhost:8080 | **Host:** mysql<br>**User:** sithumw<br>**Password:** sithumw<br>**Database:** mydatabase |
-| MySQL | localhost:3307 | **User:** sithumw<br>**Password:** sithumw |
+| MySQL | localhost:3307 | **User:** sithumw<br>**Password:** sithumw<br>**Database:** mydatabase |
 
 ### Stop the Application
 
@@ -280,9 +280,8 @@ The application automatically creates tables on first run using Hibernate JPA.
 ### Credentials
 This project uses **JWT (JSON Web Tokens)** for secure access.
 
-- **Default Test User:** `sithum` / `password1234` (Only if seeded)
 - **JWT Header:** `Authorization: Bearer <your_token>`
-- **Registration:** If no users exist, please use the Register page first.
+- **Note:** As this is a fresh installation, please use the Sign Up page to create your first account.
 
 ### JWT Configuration
 - **Token Expiration:** 24 hours
