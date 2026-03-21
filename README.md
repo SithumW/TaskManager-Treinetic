@@ -15,6 +15,28 @@ A full-stack Task Management application built with **Spring Boot** (Backend) an
 
 ---
 
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/loginPage.png)
+
+### Sign Up Page
+![Sign Up Page](screenshots/SignUp.png)
+
+### Task List (Initial)
+![Task List Initial](screenshots/TaskList_Initial.png)
+
+### Task List with Tasks
+![Task List with Tasks](screenshots/TaskList_TasksAdded.png)
+
+### Add New Task
+![Add Task](screenshots/AddTask.png)
+
+### Edit Task
+![Edit Task](screenshots/EditTask.png)
+
+---
+
 ## Quick Start (Using Docker - Recommended)
 
 This is the easiest way to run the entire application with one command:
