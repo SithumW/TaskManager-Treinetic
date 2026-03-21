@@ -1,0 +1,521 @@
+/* Layout */
+.container-fluid {
+  background-color: #F8F9FA;
+  color: #212529;
+  padding: 0;
+  margin: 0;
+}
+
+/* Alert */
+.alert {
+  border-radius: 8px;
+  border: 1px solid #f5c6cb;
+  margin: 15px;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Row container */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  width: 100%;
+}
+
+/* Sidebar */
+.col-3,
+.col-9 {
+  padding: 15px !important;
+}
+
+.col-3 {
+  flex: 0 0 25%;
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  min-height: calc(100vh - 120px);
+}
+
+.col-9 {
+  flex: 0 0 75%;
+}
+
+.sidebar {
+  background-color: #ffffff;
+  border-right: 1px solid #e0e0e0;
+  min-height: auto;
+}
+
+.sidebar h5 {
+  font-weight: 600;
+  color: #212529;
+  margin: 0 0 15px 0;
+  font-size: 16px;
+}
+
+/* Sidebar buttons */
+.list-group-item {
+  border: none;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+  padding: 10px 15px;
+  cursor: pointer;
+  background-color: #f8f9fa;
+  color: #212529;
+  font-size: 14px;
+}
+
+.list-group-item:active,
+.list-group-item:hover {
+  background-color: #f1f3f5;
+  transform: translateX(5px);
+}
+
+.list-group-item.active {
+  background-color: #004085;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0, 64, 133, 0.3);
+  transform: none;
+}
+
+/* Main content */
+.main-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.col-9 h4 {
+  margin-top: 0;
+  margin-bottom: 10px;
+}
+
+.col-9 p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* Table */
+.table {
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.table thead {
+  background-color: #004085;
+  color: white;
+}
+
+.table th {
+  font-weight: 600;
+  padding: 12px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.table tbody tr {
+  transition: all 0.2s ease;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f3f5;
+}
+
+.table td {
+  padding: 12px;
+  color: #212529;
+  font-size: 14px;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.btn-primary {
+  background-color: #004085;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #003060;
+}
+
+.btn-warning {
+  background-color: #FFC107;
+  color: #212529;
+}
+
+.btn-warning:hover {
+  background-color: #e0a800;
+}
+
+.btn-danger {
+  background-color: #DC3545;
+  color: white;
+}
+
+.btn-danger:hover {
+  background-color: #c82333;
+}
+
+.btn-sm {
+  padding: 6px 8px;
+  font-size: 12px;
+  min-height: 32px;
+}
+
+/* Status badges */
+.badge {
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 20px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.badge-todo {
+  background-color: #6C757D;
+  color: white;
+}
+
+.badge-in-progress {
+  background-color: #FFC107;
+  color: #212529;
+  font-weight: 600;
+}
+
+.badge-done {
+  background-color: #28A745;
+  color: white;
+}
+
+/* Task table specific */
+.task-table th:last-child {
+  border-right: none;
+}
+
+.task-table td {
+  padding: 12px;
+  border-bottom: 1px solid #dee2e6;
+  border-right: 1px solid #dee2e6;
+  color: #212529;
+}
+
+.task-table td:last-child {
+  border-right: none;
+}
+
+.task-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.task-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 6px 8px;
+  font-size: 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s ease;
+  min-height: 32px;
+}
+
+.btn-edit {
+  background: #ffc107;
+  color: #212529;
+}
+
+.btn-edit:hover {
+  background: #e0a800;
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+}
+
+.text-center {
+  text-align: center;
+  color: #999;
+  padding: 20px;
+}
+
+/* Mobile (max 480px) */
+@media (max-width: 480px) {
+  .row {
+    min-height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+  }
+
+  .col-3,
+  .col-9 {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 10px !important;
+    min-height: auto !important;
+  }
+
+  .col-3 {
+    border-right: none !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    min-height: fit-content !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .sidebar h5 {
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 12px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .list-group {
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+  }
+
+  .col-9 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .col-9 h4 {
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 8px;
+    text-align: center;
+    width: 100%;
+  }
+
+  .col-9 p {
+    font-size: 12px;
+    margin: 0 0 12px 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .list-group-item {
+    margin-bottom: 6px;
+    padding: 8px 12px;
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .table {
+    font-size: 12px;
+    display: block;
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 0 auto !important;
+    border-radius: 4px;
+    border-collapse: separate;
+    border-spacing: 0;
+    overflow: hidden;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: block;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .table tbody tr {
+    display: block;
+    margin: 12px auto;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    background: white;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  .table td {
+    display: block;
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    border-right: none;
+    word-wrap: break-word;
+  }
+
+  .table td:first-child::before {
+    content: "Title: ";
+    font-weight: 600;
+    color: #004085;
+  }
+
+  .table td:nth-child(2)::before {
+    content: "Status: ";
+    font-weight: 600;
+    color: #004085;
+  }
+
+  .table td:last-child {
+    border-bottom: none;
+  }
+
+  .table td:last-child::before {
+    content: "Actions ";
+    font-weight: 600;
+    color: #004085;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .table tbody tr:last-child td:last-child {
+    border-bottom: none;
+  }
+
+  .text-center {
+    text-align: center !important;
+  }
+
+  .btn {
+    padding: 10px 12px;
+    font-size: 12px;
+    min-height: 36px;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .btn-sm {
+    padding: 10px 12px;
+    font-size: 11px;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .btn-warning,
+  .btn-danger {
+    margin-right: 0 !important;
+  }
+
+  .actions {
+    gap: 0;
+    flex-direction: column;
+  }
+
+  .mt-3 {
+    margin-top: 15px !important;
+  }
+}
+
+/* Tablet (481px to 768px) */
+@media (min-width: 481px) and (max-width: 768px) {
+  .col-3 {
+    flex: 0 0 30% !important;
+    border-right: 1px solid #e0e0e0;
+    border-bottom: none;
+    min-height: calc(100vh - 120px);
+  }
+
+  .col-9 {
+    flex: 0 0 70% !important;
+  }
+
+  .table {
+    font-size: 13px;
+    border-radius: 4px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .table th,
+  .table td {
+    padding: 10px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .btn-sm {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}
+
+/* Desktop (769px and above) */
+@media (min-width: 769px) {
+  .col-3 {
+    flex: 0 0 25% !important;
+    border-right: 1px solid #e0e0e0;
+    border-bottom: none;
+    min-height: calc(100vh - 120px);
+  }
+
+  .col-9 {
+    flex: 0 0 75% !important;
+  }
+
+  .table {
+    font-size: 14px;
+    border-radius: 6px;
+    overflow: hidden;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .table th,
+  .table td {
+    padding: 12px;
+  }
+
+  .btn {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+
+  .list-group-item:hover {
+    transform: translateX(5px);
+  }
+}

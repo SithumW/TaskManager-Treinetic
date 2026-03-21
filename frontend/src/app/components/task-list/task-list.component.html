@@ -1,0 +1,107 @@
+<div class="container-fluid">
+  <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert" style="margin: 15px;">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="successMessage" class="alert alert-success alert-dismissible fade show" role="alert" style="margin: 15px; background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb;">
+    {{ successMessage }}
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 15px; background-color: #f8f9fa;">
+    <h2 style="margin: 0;">Task Manager</h2>
+    <h5>Welcome {{ firstName }}!</h5>
+    <div>
+      <button class="btn btn-primary" routerLink="/add" style="margin-right: 10px;">+ Add Task</button>
+      <button class="btn btn-danger" (click)="logout()">Logout</button>
+
+    </div>
+  </div>
+
+  <div class="row" style="margin: 0; min-height: calc(100vh - 120px);">
+
+
+    <div class="col-3 bg-light p-3" style="min-height: 100vh;">
+      <h5 class="mb-3">Filters</h5>
+
+      <div class="list-group">
+        <button
+          class="list-group-item list-group-item-action"
+          [class.active]="selectedStatus === 'ALL'"
+          (click)="setFilter('ALL')">
+          All
+        </button>
+
+        <button
+          class="list-group-item list-group-item-action"
+          [class.active]="selectedStatus === 'TO_DO'"
+          (click)="setFilter('TO_DO')">
+          To Do
+        </button>
+
+        <button
+          class="list-group-item list-group-item-action"
+          [class.active]="selectedStatus === 'IN_PROGRESS'"
+          (click)="setFilter('IN_PROGRESS')">
+          In Progress
+        </button>
+
+        <button
+          class="list-group-item list-group-item-action"
+          [class.active]="selectedStatus === 'DONE'"
+          (click)="setFilter('DONE')">
+          Done
+        </button>
+      </div>
+    </div>
+
+ 
+    <div class="col-9 p-3">
+      <h4>Task List</h4>
+      <p class="text-muted">Showing: {{ selectedStatus }}</p>
+
+      <table class="table table-bordered table-striped mt-3">
+        <thead>
+          <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (task of filteredTasks; track task.id) {
+            <tr>
+              <td>{{ task.title }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [ngClass]="{
+                    'badge-todo': task.status === 'TO_DO',
+                    'badge-in-progress': task.status === 'IN_PROGRESS',
+                    'badge-done': task.status === 'DONE'
+                  }">
+                  {{ task.status }}
+                </span>
+              </td>
+              <td>
+                <button class="btn btn-info btn-sm" (click)="openTaskDetails(task)" style="margin-right: 8px;">
+                  More
+                </button>
+                <button class="btn btn-warning btn-sm" [routerLink]="['/edit', task.id]" style="margin-right: 8px;">
+                  Edit
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="deleteTask(task.id!)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="3" class="text-center">No Task Found.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

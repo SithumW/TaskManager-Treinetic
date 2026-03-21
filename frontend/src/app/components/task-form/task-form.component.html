@@ -1,0 +1,66 @@
+<div class="form-wrapper d-flex justify-content-center align-items-center">
+
+  <div class="task-card">
+
+    <h3 class="text-center mb-4">
+      {{ taskId ? 'Edit Task' : 'Add Task' }}
+    </h3>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="successMessage" class="alert alert-success" style="background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; border-radius: 4px; padding: 12px;">
+      {{ successMessage }}
+    </div>
+
+    <form [formGroup]="taskForm" (ngSubmit)="onSubmit()">
+
+      <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input 
+          class="form-control custom-input" 
+          formControlName="title" 
+          placeholder="Enter task title" />
+
+        <small 
+          *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched"
+          class="text-danger">
+          Title is required
+        </small>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea 
+          class="form-control custom-input" 
+          rows="3"
+          formControlName="description"
+          placeholder="Optional description">
+        </textarea>
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label">Status</label>
+        <select class="form-select custom-input" formControlName="status">
+          <option value="TO_DO"> To Do</option>
+          <option value="IN_PROGRESS"> In Progress</option>
+          <option value="DONE"> Done</option>
+        </select>
+      </div>
+
+      <div class="d-flex justify-content-between button-container">
+        <button class="btn btn-outline-secondary" type="button" routerLink="/">
+          Cancel
+        </button>
+
+        <button class="btn btn-primary" type="submit" [disabled]="!taskForm.valid">
+          {{ taskId ? 'Update' : 'Create' }}
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+

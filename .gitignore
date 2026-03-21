@@ -1,1 +1,111 @@
+# IDE & Editor Configuration
 .idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Backend - Spring Boot & Maven
+target/
+build/
+.gradle/
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.log
+*.nar
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+.mvn/wrapper/maven-wrapper.jar
+.mvn/wrapper/maven-wrapper.properties
+mvnw.cmd.bak
+
+# Frontend - Angular & Node
+node_modules/
+dist/
+.angular/
+.cache/
+npm-debug.log*
+package-lock.json
+yarn.lock
+.npmrc
+
+# Environment & Configuration
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.development
+local.properties
+application-local.properties
+application-dev.properties
+
+# Sensitive Files
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+.aws/
+.ssh/
+
+# Build & Runtime Artifacts
+*.DS_Store
+*.sublime-project
+*.sublime-workspace
+*.orig
+*.pyc
+*.pyo
+__pycache__/
+
+# Database & Volumes
+mysql_data/
+postgres_data/
+mongodb_data/
+
+# OS Specific
+.AppleDouble/
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# MacOS
+.AppleDouble
+.LSOverride
+*.app
+
+# Windows
+$RECYCLE.BIN/
+Desktop.ini
+
+# Docker
+.dockerignore
+docker-compose.override.yml
+
+# Temporary files
+*.tmp
+*.bak
+*.backup
+~*
+
+# IDE generated code
+.generated/
+.extracted/
